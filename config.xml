@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<MotorPyConfig>
+	<VibrationDiagnostic>
+		<Basic>
+		  <fault name="imbalance">
+			<frequency> 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 4.50, 5.00</frequency>
+			<amplitude>0.00, 1.00, 0.00, 0.15, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00</amplitude>
+		  </fault>
+		  <fault name="misalignment">
+			<frequency> 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 4.50, 5.00</frequency>
+			<amplitude>0.00, 1.00, 0.00, 0.60, 0.00, 0.20, 0.00, 0.00, 0.00, 0.00</amplitude>
+		  </fault>
+		  <fault name="bearing">
+			<frequency> 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 4.50, 5.00</frequency>
+			<amplitude>0.00, 0.80, 0.00, 1.00, 0.00, 0.80, 0.10, 0.20, 0.00, 1.00</amplitude>
+		  </fault>
+		  <fault name="loose">
+			<frequency> 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 4.50, 5.00</frequency>
+			<amplitude>0.40, 1.00, 0.30, 0.40, 0.30, 0.40, 0.30, 0.30, 0.20, 0.00</amplitude>
+		  </fault>
+		</Basic>
+	</VibrationDiagnostic>
+
+	<HBASE_CONFIG name="HBase 1.2.X">
+        <host>192.168.69.210</host>
+        <port>9090</port>
+        <tablename>CPDC_TOUFEN</tablename>
+        <tableoutputname>MSPC</tableoutputname>
+        <cfname>Data</cfname>
+		<columnname>StrValue</columnname>
+	</HBASE_CONFIG>
+
+    <SQL_CONFIG name="SQL EXPRESS 2015">
+        <host>192.168.69.220</host>
+        <dbname>CPDC_TOUFEN</dbname>
+        <username>sa</username>
+        <password>admin@CPDC</password>
+        <driver>{SQL Server}</driver>
+    </SQL_CONFIG>
+	
+	<ARModel>
+		<arorder>30</arorder>    <!-- lags -->
+		<fitpoints>75</fitpoints>    <!-- fitpoints => a period data of days = 144 * fitpoints -->
+		<arpredpoints>30</arpredpoints>    <!-- arpredpoints => a predict period of days -->
+		<defaultAlarmForMSPCFactor>1.5</defaultAlarmForMSPCFactor>
+		<resampling>D</resampling>
+	</ARModel>
+	
+
+	<Diagnosis>		
+		<samplingTime>600</samplingTime>  <!-- unit : second -->
+		<spclimitcount>5</spclimitcount>
+        <mspclimitcount>5</mspclimitcount>
+		<modelfolder>C:\Users\970360\PycharmProjects\MotorPy\data\_rawdata\model\</modelfolder>
+		
+		<spctagstable>tbl_Device_Tag</spctagstable>
+		<spcfreqlimittable>tbl_Vibration_Freq_Limit</spcfreqlimittable>
+		
+		<spcrestags>tbl_Vibration_SPC_Tag</spcrestags>
+		<mspcmodels>tbl_Vibration_MSPC_Model</mspcmodels>
+		<mspcrestags>tbl_Vibration_Model_Tag</mspcrestags>
+
+		<spectrumalarmcount>30</spectrumalarmcount>
+	</Diagnosis>
+
+	<AlarmRule>
+		<url_mail>http://192.168.69.220/ws/event/newEvent</url_mail>
+		<mailEventRule_ID>6</mailEventRule_ID>
+	</AlarmRule>
+
+	<Other>
+		<TestFlag>0</TestFlag>            <!--   1:True, 0:False  ==> Test Model  -->
+		<TestOutput>0</TestOutput>        <!--   1:True, 0:False  ==> Output all result  -->
+		<TestCount>2000</TestCount>
+		<TestSleepTime>1</TestSleepTime>
+		<TestDate>2019-12-01 00:00:00</TestDate>
+		
+		<WriteCSV>1</WriteCSV>            <!--   1:True, 0:False    -->
+
+		<WriteToHbase>1</WriteToHbase>    <!--   1:True, 0:False    -->
+		<WriteToSQL>1</WriteToSQL>        <!--   1:True, 0:False    -->
+
+		<SendMail>1</SendMail>            <!--   1:True, 0:False    -->
+		<SendLine>0</SendLine>            <!--   1:True, 0:False    -->
+	</Other>
+</MotorPyConfig>
+
+

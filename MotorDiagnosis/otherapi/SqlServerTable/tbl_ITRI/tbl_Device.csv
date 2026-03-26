@@ -1,0 +1,2 @@
+Sys_ID,Active,DeviceName,Caption,Location,Longitude,Latitude,Real,Com,Station_ID,Status,Description,OEE,OEE_Output_Tag,Output_Target,OEE_QUA_Tag,OEE_QUA_Target,OEE_QUA_df,OEE_Status_Tag,OEE_Status_Threshold,SeriesNumber,RPM,Power,HP,RatedVoltage,GraphID,AlarmLevel,Vibration_MSPC_ID
+9021,1,Machine,U300_Mahcine1,NULL,NULL,NULL,1,NULL,NULL,1,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,9021
